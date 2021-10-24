@@ -14,3 +14,5 @@ Copy paste the test stage to use for your own, make sure to add a comma in betwe
 Then you can add your stage name, zoom, offsets, and most importantly, the pieceArray. the array is the add order of your stage pieces, so for example, you would want your sky background to be the first in the array, so it is layered at the back.
 
 Finally, you can add your stage into the stageList.txt file in the same folder as customStages.json, the stage should work in game.
+
+You can use the Stage Debug to make sure the stage works properly (danceable stage pieces won't bop in this menu).
