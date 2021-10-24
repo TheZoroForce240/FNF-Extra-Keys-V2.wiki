@@ -2,15 +2,6 @@ Welcome to the FNF-Extra-Keys-V2 wiki!
 
 Accessing Chart editor: Press Shift + 7 in-game, shift + enter in Freeplay or use the debug menu (press 7 on main menu). 
 
-
-Debug menu: Pressing 7 on the main menu will open this menu, here you can select a character, stage, song and difficulty.
-You can access the character debug, stage debug, chart editor and note type offset here.
-
-Quick guide for character debug: Move camera with ijkl, zoom in and out with q and e, press space to play anim, 
-Press w and s to change current anim, use arrow keys to move the offset (remember to add this offset to the .json before exiting).
-
-Quick guide for stage debug: Move camera with ijkl, zoom in and out with q and e.
-
 Quick guide for new features in Chart editor: Hold Z to draw notes, it will place any note where your mouse is,
 you can do the opposite by Holding X to delete notes (WARNING: repeatedly doing this may cause a lot of LAG, and might crash the game!)
 
