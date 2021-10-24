@@ -1,4 +1,5 @@
 Custom Characters Guide:
+
 Go into assets/images/characters.
 
 Make a folder for character name.
