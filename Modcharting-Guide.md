@@ -66,3 +66,123 @@ If **Public Static**, use **ClassName.variableName**, example: PlayState.p1.stru
 # Setting variables
 
 You literally just access the variable and change it, no functions required, unless you wanna tween, you have to set it up yourself
+
+Remember that everything that isn't a value/base type acts as a reference in Haxe
+
+# Modchart Specific Variables (ones to change in loadScript())
+
+showStrumsOnStart - Set to false to make strums invisible at the start of the song
+
+allowSongStart - Set to false to run the cutscene function for your own in game cutscenes
+
+amountOfNoteCams - 1 by default, add more noteCams to do cool effects since the note graphics cross over between cameras, use PlayState.p1.noteCams[number] to access note cam, remember first cam is 0 because coding
+
+amountOfExtraPlayers - increase to add more strums, need to be adjusted manually, use something like modifier offsets to offset them
+
+example for offsetting extra Strums - 
+````
+var p4 = PlayState.getPlayerFromID(3);
+
+p4.modifiers.XOffset = -2000;
+````
+
+# Script Event System 
+
+Theres an extra system you can use to make your modchart look much cleaner and easier to read, especially with large ones
+
+in loadScript() you can set ScriptEvents with built in functions, there are 3 types
+
+Step - runs on the specific step - use setStepEvent()
+
+Beat - runs on the specific beat - use setBeatEvent()
+
+Strumtime - runs at that specific point in the song (in milliseconds) - use setStrumTimeEvent()
+
+Script Events will run a function you've created in the script, and can never be missed from lag (well, they shouldnt be)
+
+formatting: set"type"Event(time:Float/Int, functionToRun:String, input:Array<Dynamic>)
+
+example:
+````
+function loadScript()
+{
+    setStepEvent(128, 'tweenMod', [['noteAlpha', 0.3, 'cubeInOut', Conductor.stepCrochet / 1000]]); //make event that reduces note alpha
+    setStepEvent(256, 'boolFlipExample', [true]); //make event that reduces note alpha
+
+}
+
+function tweenMod(shit)
+{
+    PlayState.p1.tweenModifier(shit[0], shit[1], shit[2], shit[3]);
+    PlayState.p2.tweenModifier(shit[0], shit[1], shit[2], shit[3]);
+				//name, value, ease, time
+}
+
+var doThisWhenActive = false;
+
+function boolFlipExample(flip)
+{
+    if (flip)
+	doThisWhenActive = true;
+    else 
+	doThisWhenActive = false;	
+}
+
+function update(elapsed)
+{
+    if (doThisWhenActive)
+    {
+	//run some code when active
+    }
+}
+
+````
+
+# Extra notes/tips about modcharting
+
+Hscript uses actual haxe code, so most code that would work in source would work in the script (with adjustments to variables obviously)
+
+Strings in case/switch Statements Do not usually work (this is a normal programming thing btw, hscript just doesnt support seem to support it)
+
+Check the actual Source for things you can do!, good places to look are, Player.hx, ModchartUtil.hx, HscriptShit.hx, PlayState.hx, Note.hx, BabyArrow.hx
+
+You do not need to declare types in the script, it will just ignore any if you do declare them
+
+Accessing a variable for an object can be annoying, ive added a modchartStorage variable in PlayState where you can store these, you use a string to label each thing
+
+Example of modchartStorage to store a shader
+````
+function onPlayStateCreated()
+{
+    var ray = new RayMarchEffect(); //create shader
+
+    PlayState.p1.noteCams[0].setFilters([new ShaderFilter(ray.shader)]); //add shader to cams
+    PlayState.p2.noteCams[0].setFilters([new ShaderFilter(ray.shader)]);
+
+    PlayState.p1.noteCamsSus[0].setFilters([new ShaderFilter(ray.shader), new ShaderFilter(PlayState.p1.wiggleShit.shader)]);
+    PlayState.p2.noteCamsSus[0].setFilters([new ShaderFilter(ray.shader), new ShaderFilter(PlayState.p2.wiggleShit.shader)]);
+
+    PlayState.instance.modchartStorage['ray'] = ray; //save the shader so it can be accessed later
+    ray.setPoint();
+}
+
+var cam3dX = 0;
+var cam3dY = 0;
+
+function update(elapsed)
+{
+    cam3dX = 20 * Math.cos(PlayState.instance.currentBeat * 0.5);
+    cam3dY = 25 * Math.cos(PlayState.instance.currentBeat * 0.4);
+    
+    var ray = PlayState.instance.modchartStorage.get('ray'); //raymarch shader
+    ray.x = cam3dX;
+    ray.y = cam3dY;
+    ray.setPoint();
+}
+````
+
+
+
+
+
+
